@@ -1,6 +1,80 @@
 ---
 ---
 
+@article{punjwani2027decoupling,
+  title={Decoupling Exploration from Optimization in RLVR},
+  author={Punjwani, Saif and Goldblum, Micah},
+  journal={International Conference on Learning Representations (ICLR)},
+  year={2027},
+  selected = {true},
+  html={https://arxiv.org/abs/2610.10536},
+  abstract={Modern language models undergo reinforcement learning with verifiable rewards (RLVR) on top of already-trained checkpoints. A key promise of RLVR is the discovery of new reasoning strategies. In principle, a model can sample novel ideas absent from its prior training data. In practice, however, augmenting RLVR with strong novelty incentives has seen limited success and can degrade model quality. Because verifiable rewards supervise only a narrow slice of the model's knowledge and behavior, such degradations are difficult to recover from. Instead, we decouple exploration from optimization in a framework we call Exploration-Distillation (ExpDis). We train one or more explorer policies with a novelty bonus in the reward, filter their trajectories for correctness and quality, and distill them into a separate student policy. The student policy is then trained without a novelty bonus. We repeat the above procedure for several rounds, alternating between exploration and optimization. This decoupling allows us to aggressively scale exploration without degrading the student policy. Across seven mathematical reasoning benchmarks and two model families, ExpDis outperforms DAPO at the same wall-clock budget. Moreover, we observe improved pass{$@k$} scaling, indicating that ExpDis produces models that generate more diverse correct solutions.},
+  preview={expdis.jpg}
+}
+
+@article{chen2027role,
+  title={The Role of Quantization in Loss Spikes},
+  author={Chen, Zaiqian and Somasundaram, Aditya and Li, Sophie and Kirchenbauer, John and McLeish, Sean and Goldstein, Tom and Goldblum, Micah},
+  journal={International Conference on Learning Representations (ICLR)},
+  year={2027},
+  selected = {true},
+  html={https://arxiv.org/abs/2610.38277},
+  abstract={Loss spikes in language model pretraining can waste substantial compute and derail otherwise healthy training runs. A primary driver of these instabilities is the growth and divergence of output logits in the final language modeling (LM) head. In this work, we study a particularly costly form of this instability associated with output logit growth: delayed, terminal divergences that emerge only after prolonged training, which we call time-bomb spikes. We find that these instabilities are preceded by rapidly growing quantization error in the LM head, which eventually culminates in a loss spike. Crucially, reducing numerical precision accelerates time-bomb spikes, while increasing precision improves stability. We then propose a simple yet effective mitigation that replaces AdamW on the LM head with SGD with momentum, suppressing logit growth and improving stability over long training horizons. Finally, we find that existing mitigation techniques from the literature (along with our own) all reduce quantization error, suggesting a shared numerical mechanism behind their effectiveness. Together, our results identify finite precision error as a hidden driver of time-bomb spikes and show that suppressing this error is key to stable long-horizon pretraining.},
+  preview={lossspikes.jpg}
+}
+
+@article{thomas2027llm,
+  title={LLM Evaluation is a Forecasting Problem},
+  author={Thomas, Rahul Krishna and Block, Adam and Goldblum, Micah},
+  journal={International Conference on Learning Representations (ICLR)},
+  year={2027},
+  selected = {false},
+  html={https://arxiv.org/abs/2610.17018},
+  abstract={Standard procedure in machine learning is to randomly split train and test data, emulating IID draws from one underlying data distribution. In practice, models are trained on past data and deployed in the future, which may come from distinct distributions. In this paper, we observe that text distributions shift continuously over time and thus, because the goal of model evaluation is to estimate how well a model will perform in the future, we argue that evaluation should reflect the temporal structure of the data. Indeed, we find that web text is highly non-stationary, as documents grow more compressible and semantics, domains, and embeddings shift over time. We further observe that these shifts are temporally local, and model performance changes continuously over time across diverse benchmarks; consequently, future model performance is better predicted by measurements made on recent evaluation data, and is best predicted by time-series forecasters applied to historic performance rather than by historic performance itself. Choosing which model to deploy based on forecasted accuracy enables more reliable selection of performant models, thus improving downstream accuracy in the regime practitioners care about: deployment. Taken together, our experiments suggest that time should be treated as a fundamental variable in LLM evaluation.},
+  preview={forecasting.jpg}
+}
+
+@article{rahmani2027library,
+  title={Library of Layers (LoL): Adaptively Ordering Transformer Layers at Runtime},
+  author={Rahmani, Abdellah and McLeish, Sean Michael and Li, Ang and Lotfi, Sanae Frossard, Pascal and Goldblum, Micah},
+  journal={International Conference on Learning Representations (ICLR)},
+  year={2027},
+  selected = {false},
+  html={https://arxiv.org/abs/2611.03526},
+  abstract={Computer programmers chain together the same reusable computational primitives, for example, conditional statements or loops, but in different orders to implement different algorithms. In contrast, existing language model architectures always execute their layers in the same order. We introduce Library of Layers (LoL), an architecture that dynamically orders its layers during inference to solve the problem at hand. LoL has a single hyperparameter that allows it to transition seamlessly between parameter reuse and sparsity, generalizing the parameter-efficiency and FLOPs-efficiency tradeoffs of dense, depth-recurrent, and mixture of experts architectures in one unified family. We show that LoL achieves competitive performance with all three above baselines when pretrained on text data. On synthetic sudoku and maze data, we observe that the model employs distinct layer orderings to implement different solution strategies, and we can intervene on the layer ordering to force a model to apply a specific solution strategy to a problem instance. In a multilingual natural language setting, we find that LoL chooses different layer order patterns based on language and script. LoL provides a path toward a future in which models dynamically compose their own computational graph, enabling more efficient and controllable reasoning.},
+  preview={libraryoflayers.jpg}
+}
+
+@article{li2027endtoend,
+  title={End-to-End Context Compression at Scale},
+  author = {Li, Ang and McLeish, Sean Michael and Chen, Haozhe and Kalra, Nimit and Chen, Zaiqian and Gazizov, Artem and Morisetty, Venkata Anoop Suhas Kumar and Kailkhura, Bhavya and Menon, Harshitha and Liu, Zhuang and Bartoldson, Brian R. and Goldstein, Tom and Lotfi, Sanae and Goldblum, Micah and Izmailov, Pavel},
+  journal={International Conference on Learning Representations (ICLR)},
+  year={2027},
+  selected = {false},
+  html={https://arxiv.org/abs/2606.09659},
+  abstract={Long-context language model inference is bottlenecked by memory, as the KV cache grows with context length. Recent techniques to compress the KV cache fall short: they either degrade model quality substantially or require considerable time and compute to compress a single long prompt. Furthermore, many methods require the input to fit within the target model's context window, and are generally incompatible with modern production inference engines. Encoder-decoder compressors, which map a long token sequence to a shorter sequence of latent embeddings consumed by a decoder, are an appealing alternative in principle. However, existing approaches are not competitive with KV cache compression on the accuracy-efficiency frontier. In this work, we revisit encoder-decoder compression and close this gap. We first perform an architecture search, pre-training many variants from scratch to determine how best to design and train encoder-decoder compressors. Guided by our findings, we continually pre-train a family of 0.6B-encoder, 4B-decoder models on nearly 400B tokens each, at compression ratios of 1:4, 1:8, and 1:16. We introduce Latent Context Language Models (LCLMs), a family of compressors that improve the Pareto frontier across general-task performance, compression speed, and peak memory usage. LCLMs also unlock new efficient downstream applications: they serve as backbones for long-horizon agents that skim a compressed long context and adaptively expand relevant segments on demand, and they can compact the model's own generated reasoning into latent memory during inference, which is nearly lossless on the full MATH test set while being highly efficient, reducing peak KV usage by up to 7.9x.},
+  preview={contextcompression.jpg}
+}
+
+@article{arabi2027tango,
+  title={TANGO: Watermarking Masked Diffusion Language Models in Token Pairs},
+  author={Arabi, Kasra and Weinberger, Nir and Goldblum, Micah and Cohen, Niv},
+  journal={International Conference on Learning Representations (ICLR)},
+  year={2027},
+  selected = {false},
+  html={https://arxiv.org/abs/2609.35224},
+  abstract={Masked-diffusion language models fill in masked positions in parallel and in no fixed order. Most practical text watermarks assume left-to-right generation. They key each token to the tokens before it, and in a diffusion model those tokens may still be masked. A fixed green list needs no such context, but it favors the same tokens at every position, so these tokens appear more often in watermarked text. An attacker who compares token frequencies in watermarked and unwatermarked text can recover the list and forge text that the provider's own detector accepts. We present TANGO, a watermark for masked-diffusion language models that keys each new token to a nearby token that is already unmasked. A secret key splits the vocabulary into color classes, and TANGO biases the new token toward a color determined by the key and the nearby token's color. The watermark is therefore embedded in pairs of tokens. Because the favored color changes from position to position, token frequencies stay much closer to those of unwatermarked text than under a fixed green list. Detection needs only the text and the key, and it does not assume any unmasking order. On two masked-diffusion models, TANGO detects nearly all unedited watermarked texts and most edited ones, and frequency attacks that forge the fixed green list fail against it.},
+  preview={tango.jpg}
+}
+
+
+
+
+
+
+
+
+
 
 @article{pal2026answering,
   title={Answering At Any Cost: Frontier LLMs Are Consequence-Insensitive},
